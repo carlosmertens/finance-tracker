@@ -14,15 +14,18 @@ npm run preview  # Preview production build
 
 ## Architecture
 
-This is a single-file React app (`src/App.jsx`) — all state and UI lives there. No routing, no external state management, no backend.
+React app split into focused components. No routing, no external state management, no backend.
+
+**Components:**
+- `App.jsx` — root component, owns `transactions` state, passes data and callbacks down.
+- `Summary.jsx` — computes and displays total income, expenses, and balance from `transactions` prop.
+- `TransactionForm.jsx` — owns its own form state (`description`, `amount`, `type`, `category`), calls `onAdd(transaction)` on submit.
+- `TransactionList.jsx` — owns filter state (`filterType`, `filterCategory`), renders filtered transactions table.
 
 **State in `App`:**
-- `transactions` — array of `{ id, description, amount, type, category, date }`. `amount` is stored as a string (known bug — arithmetic on it produces incorrect totals).
-- `description`, `amount`, `type`, `category` — controlled form inputs for adding a new transaction.
-- `filterType`, `filterCategory` — filter the displayed transaction list.
+- `transactions` — array of `{ id, description, amount, type, category, date }`. `amount` is a number.
 
 **Known issues (intentional for the course):**
-- `amount` is stored as a string, so `reduce` sums produce wrong totals (string concatenation instead of numeric addition).
 - The "Freelance Work" seed transaction is incorrectly typed as `"expense"` instead of `"income"`.
 - No delete functionality.
 - UI styling needs improvement.
