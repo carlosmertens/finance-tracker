@@ -18,7 +18,7 @@ React app split into focused components. No routing, no external state managemen
 
 **Components:**
 - `App.jsx` — root component, owns `transactions` state, passes data and callbacks down.
-- `Summary.jsx` — computes and displays total income, expenses, and balance from `transactions` prop.
+- `Summary.jsx` — computes and displays total income, expenses, and balance from `transactions` prop.****
 - `TransactionForm.jsx` — owns its own form state (`description`, `amount`, `type`, `category`), calls `onAdd(transaction)` on submit.
 - `TransactionList.jsx` — owns filter state (`filterType`, `filterCategory`), renders filtered transactions table.
 
@@ -31,3 +31,19 @@ React app split into focused components. No routing, no external state managemen
 - UI styling needs improvement.
 
 Data is in-memory only — resets on page refresh.
+
+## Coding Preferences
+
+**Modern JS/TS:** Use `map`, `filter`, `reduce`, `find`. No imperative loops (`for`/`while`) unless necessary.
+
+**Immutability:** `const` by default; avoid mutations.
+
+**Syntax:** Use arrow functions and destructuring.
+
+**Tooling (Biome):** Follow all Biome lint/format defaults.
+
+**Imports:** Must be sorted/grouped (Built-in > External > Internal).
+
+**Naming:** camelCase (vars/fns), PascalCase (types/classes).
+
+**Linting:** No `var`; use template literals; resolve all warnings proactively.
