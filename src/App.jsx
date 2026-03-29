@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import './App.css'
+import SpendingChart from './SpendingChart'
 import Summary from './Summary'
 import TransactionForm from './TransactionForm'
 import TransactionList from './TransactionList'
-import SpendingChart from './SpendingChart'
 
 function App() {
   const [transactions, setTransactions] = useState([
@@ -25,10 +25,20 @@ function App() {
     setTransactions(transactions.filter(t => t.id !== id));
   };
 
+  const currentPeriod = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
   return (
     <div className="app">
-      <h1>Finance Tracker</h1>
-      <p className="subtitle">Track your income and expenses</p>
+      <header className="app-header">
+        <div className="app-header-left">
+          <h1>Finance <em>Tracker</em></h1>
+          <p className="subtitle">Track your income and expenses</p>
+        </div>
+        <div className="app-header-meta">
+          <span className="app-header-label">Current Period</span>
+          <span className="app-header-period">{currentPeriod}</span>
+        </div>
+      </header>
 
       <Summary transactions={transactions} />
       <SpendingChart transactions={transactions} />

@@ -6,13 +6,9 @@ function TransactionList({ transactions, onDelete }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
 
-  let filteredTransactions = transactions;
-  if (filterType !== "all") {
-    filteredTransactions = filteredTransactions.filter(t => t.type === filterType);
-  }
-  if (filterCategory !== "all") {
-    filteredTransactions = filteredTransactions.filter(t => t.category === filterCategory);
-  }
+  const filteredTransactions = transactions
+    .filter(t => filterType === "all" || t.type === filterType)
+    .filter(t => filterCategory === "all" || t.category === filterCategory);
 
   return (
     <div className="transactions">
@@ -46,14 +42,20 @@ function TransactionList({ transactions, onDelete }) {
             <tr key={t.id}>
               <td>{t.date}</td>
               <td>{t.description}</td>
-              <td>{t.category}</td>
-              <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
-                {t.type === "income" ? "+" : "-"}${t.amount}
+              <td><span className="category-chip">{t.category}</span></td>
+              <td className={`amount-cell ${t.type === "income" ? "income-amount" : "expense-amount"}`}>
+                {t.type === "income" ? "+" : "−"}${Number(t.amount).toLocaleString()}
               </td>
               <td>
-                <button type="button" onClick={() => {
-                  if (window.confirm('Delete this transaction?')) onDelete(t.id);
-                }}>Delete</button>
+                <button
+                  type="button"
+                  className="delete-btn"
+                  onClick={() => {
+                    if (window.confirm('Delete this transaction?')) onDelete(t.id);
+                  }}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
