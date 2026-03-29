@@ -251,6 +251,27 @@ form select option {
   color: var(--text);
 }
 
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-error {
+  font-size: 0.7rem;
+  color: var(--expense);
+  letter-spacing: 0.02em;
+}
+
+form input.input-error {
+  border-color: rgba(224, 92, 92, 0.5);
+}
+
+form input.input-error:focus {
+  border-color: rgba(224, 92, 92, 0.7);
+  box-shadow: 0 0 0 3px var(--expense-bg);
+}
+
 form button[type="submit"] {
   padding: 10px 26px;
   background: var(--accent);

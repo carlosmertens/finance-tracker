@@ -1,16 +1,8 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
-const COLORS = ['#C9913A', '#4EC88A', '#E05C5C', '#6B8EE8', '#E07D4A', '#4EC4C8', '#A06BE0']
+import { CATEGORY_LABELS } from './constants'
 
-const CATEGORY_LABELS = {
-  food: 'Food',
-  housing: 'Housing',
-  utilities: 'Utilities',
-  transport: 'Transport',
-  entertainment: 'Entertain.',
-  salary: 'Salary',
-  other: 'Other',
-}
+const COLORS = ['#C9913A', '#4EC88A', '#E05C5C', '#6B8EE8', '#E07D4A', '#4EC4C8', '#A06BE0']
 
 const tooltipStyle = {
   background: '#191C25',

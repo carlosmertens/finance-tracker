@@ -9,7 +9,10 @@ function Summary({ transactions }) {
 
   const balance = totalIncome - totalExpenses;
 
-  const fmt = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 0 })}`;
+  const fmt = (n) => {
+    const abs = Math.abs(n).toLocaleString('en-US');
+    return n < 0 ? `-$${abs}` : `$${abs}`;
+  };
 
   return (
     <div className="summary">
